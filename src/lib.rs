@@ -178,3 +178,20 @@ mod tests {
         assert!(out.quad_count() > 0);
     }
 }
+
+// --- mod API wiring ---------------------------------------------------------
+//
+// The launcher-facing entry on the pinned SDK (Horizon f00125f61f, mixins
+// e59da909, mod api 0.2). It registers nothing and hooks nothing yet: the
+// render surfaces the shell needs (register_entity_layers to carry the
+// geometry over the player model, render_player_pre to hide the vanilla
+// second layer) exist, but the client skin-read API that would colour the
+// faces is still open (horizon-rust/horizon #19506), so the layer stays
+// unwired until that lands. The geometry and policy logic above runs and is
+// tested; nothing renders it yet.
+
+#[derive(Default)]
+struct Mod;
+
+#[mod_api::horizon_mod]
+impl mod_api::Hooks for Mod {}

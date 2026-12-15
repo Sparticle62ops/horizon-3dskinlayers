@@ -10,3 +10,5 @@ description = "3D-extruded skin second layers: a Horizon behavioral port of 3D S
 path = "src/lib.rs"
 
 [workspace]
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
